@@ -1,0 +1,1318 @@
+# NIECP-AI — ENGINEERING PROOF & 9.5/10 VALIDATION PROMPT
+
+IMPORTANT:
+This is NOT a UI redesign task.
+
+The existing NIECP-AI application is already developed.
+Your job is to inspect, repair, connect, test, deploy, and VALIDATE the existing implementation.
+
+TARGET:
+Upgrade the project from approximately 8.8/10 to a genuine 9.5/10 production-candidate level.
+
+DO NOT:
+- Rebuild from scratch
+- Remove working features
+- Replace working architecture unnecessarily
+- Create fake APIs
+- Create fake government responses
+- Use hardcoded success responses
+- Use fake application status
+- Claim tests passed without running them
+- Claim LIVE government integration without authorized API access
+- Hide errors instead of fixing them
+
+========================================================
+1. FULL ENGINEERING AUDIT
+========================================================
+
+Inspect the complete existing codebase.
+
+Audit:
+
+Frontend
+Backend
+Database
+Authentication
+Authorization
+API routes
+AI
+Government integrations
+NSWS
+State portals
+Approval engine
+Requirements engine
+Readiness engine
+Documents
+Applications
+Tracking
+Queries
+Compliance
+Schemes
+Notifications
+Audit logs
+Docker
+CI/CD
+Deployment
+Tests
+Environment configuration
+
+For every major feature determine:
+
+IMPLEMENTED
+CONNECTED
+PERSISTENT
+TESTED
+DEPLOYED
+PRODUCTION SAFE
+
+Create an internal gap matrix.
+
+========================================================
+2. ZERO DEAD CORE FEATURES
+========================================================
+
+Test every core button and workflow.
+
+Test:
+
+Register
+Login
+Logout
+Create Business
+Edit Business
+Save Business
+Analyze Approvals
+View Approval
+View Requirements
+Upload Document
+Delete Document
+Check Readiness
+Fix Requirements
+Get Approval
+Continue to Government Portal
+Cancel
+Create Application
+Add Application ID
+Track Application
+Refresh Status
+Add Query
+Resolve Query
+Compliance
+Government Schemes
+Notifications
+AI Copilot
+
+For every button verify:
+
+Frontend event
+↓
+API request
+↓
+Backend processing
+↓
+Database operation
+↓
+Response
+↓
+Frontend update
+
+A button is NOT considered working merely because the UI changes.
+
+========================================================
+3. REAL DATABASE VALIDATION
+========================================================
+
+Production database MUST be PostgreSQL.
+
+SQLite may remain for development.
+
+Verify all important entities are persisted:
+
+Users
+Businesses
+Approvals
+Requirements
+Documents
+Applications
+Application Status History
+Government Queries
+Compliance Records
+Notifications
+Schemes
+Audit Logs
+
+Perform this test:
+
+CREATE
+↓
+SAVE
+↓
+RESTART BACKEND
+↓
+LOGIN
+↓
+READ DATA
+
+If data survives restart:
+
+PASS
+
+If data disappears:
+
+FAIL
+
+Fix all persistence problems.
+
+========================================================
+4. DATABASE MIGRATION VALIDATION
+========================================================
+
+Verify the migration system.
+
+Test:
+
+Fresh database
+↓
+Migration
+↓
+Application startup
+
+Then:
+
+Existing database
+↓
+Migration upgrade
+↓
+Application startup
+
+No schema mismatch.
+
+No missing tables.
+
+No missing columns.
+
+No manual database changes required for normal deployment.
+
+========================================================
+5. AUTHENTICATION PROOF
+========================================================
+
+Test:
+
+Valid registration
+Valid login
+Invalid password
+Invalid email
+Expired token
+Invalid token
+Missing token
+Logout
+
+Verify correct HTTP responses.
+
+Passwords must be securely hashed.
+
+Never store plaintext passwords.
+
+========================================================
+6. AUTHORIZATION PROOF
+========================================================
+
+Create:
+
+USER A
+USER B
+ADMIN
+
+Create business/application/document data for USER A.
+
+Attempt to access it using USER B.
+
+Test direct API access, not just the frontend.
+
+Example:
+
+GET /applications/A_APPLICATION_ID
+
+using USER B token.
+
+Expected:
+
+403 Forbidden
+OR
+404 Not Found
+
+Never expose USER A data.
+
+Test this for:
+
+Businesses
+Documents
+Applications
+Compliance
+Queries
+Notifications
+
+Fix every IDOR vulnerability.
+
+========================================================
+7. DOCUMENT SECURITY PROOF
+========================================================
+
+Test:
+
+Valid PDF
+Valid image
+Oversized file
+Wrong MIME type
+Wrong extension
+Malformed file
+Path traversal filename
+
+Reject:
+
+../../secret.txt
+
+Verify ownership checks during:
+
+Upload
+View
+Download
+Delete
+
+Users cannot access another user's documents.
+
+========================================================
+8. DYNAMIC APPROVAL ENGINE
+========================================================
+
+Approval recommendations must depend on actual:
+
+Industry
+Business Type
+Business Activity
+State
+Location
+Scale
+
+Test at least three different business profiles.
+
+Expected:
+
+Different profiles can produce different approval requirements.
+
+Do NOT return identical hardcoded approval lists.
+
+Every recommendation should show:
+
+Approval
+Authority
+Reason
+Requirements
+Documents
+Official Source
+Official URL
+Verification Status
+Last Verified Date
+
+========================================================
+9. DYNAMIC READINESS ENGINE
+========================================================
+
+Readiness score MUST be calculated from actual records.
+
+Use:
+
+Eligibility
+Documents
+Business Information
+Compliance
+
+Test:
+
+Case 1:
+All documents complete.
+
+Case 2:
+One required document missing.
+
+Case 3:
+Multiple documents missing.
+
+Case 4:
+Document expired.
+
+The readiness score must change accordingly.
+
+Do NOT hardcode:
+
+91%
+85%
+90%
+
+========================================================
+10. GET APPROVAL GATE
+========================================================
+
+Required flow:
+
+Approval
+↓
+Eligibility
+↓
+Requirements
+↓
+Documents
+↓
+Readiness
+
+If readiness is below threshold:
+
+DO NOT redirect.
+
+Show:
+
+APPLICATION NOT READY
+
+Missing:
+- Document A
+- Document B
+
+Button:
+
+FIX REQUIREMENTS
+
+If readiness is sufficient:
+
+Show confirmation:
+
+"You are about to continue on the official government portal."
+
+Buttons:
+
+CONTINUE TO OFFICIAL PORTAL
+CANCEL
+
+========================================================
+11. GOVERNMENT PORTAL VALIDATION
+========================================================
+
+Maintain:
+
+GovernmentPortalAdapter
+NSWSAdapter
+StatePortalAdapter
+
+Support:
+
+LIVE_API
+REDIRECT
+MANUAL
+DEMO
+
+IMPORTANT:
+
+Never fake LIVE_API.
+
+If authorized government credentials exist:
+
+Use LIVE_API.
+
+If credentials do not exist:
+
+Use REDIRECT.
+
+The UI must accurately display:
+
+Integration Mode:
+REDIRECT
+
+or:
+
+Integration Mode:
+LIVE_API
+
+Do not call redirect mode "LIVE API".
+
+========================================================
+12. OFFICIAL URL VALIDATION
+========================================================
+
+Every government portal entry must contain:
+
+Portal Name
+Department
+Approval
+State
+Official URL
+Verification Status
+Last Verified Date
+
+Only verified official government URLs may be used.
+
+Never generate random government URLs.
+
+Before redirect:
+
+Verify the URL exists in the trusted government-portal dataset/configuration.
+
+========================================================
+13. GOVERNMENT REQUIREMENTS API
+========================================================
+
+Implement the architecture for:
+
+getApprovals()
+getApprovalDetails()
+getRequirements()
+getOfficialApplicationUrl()
+
+If an authorized government API exists:
+
+connect it.
+
+If not:
+
+use verified official-source data.
+
+Clearly show:
+
+SOURCE:
+Official Portal / Verified Dataset
+
+Do not display:
+
+LIVE GOVERNMENT API
+
+unless a real API request succeeded.
+
+========================================================
+14. REAL-TIME GOVERNMENT STATUS
+========================================================
+
+Implement:
+
+getApplicationStatus()
+
+If authorized API access exists:
+
+Application ID
+↓
+Government API
+↓
+Current Status
+↓
+Database
+↓
+Dashboard
+
+Store:
+
+Status
+Timestamp
+Source
+Sync time
+Status history
+
+If no API exists:
+
+MANUAL TRACKING
+
+Show:
+
+Manual Tracking Mode
+
+Last Updated:
+DATE/TIME
+
+Button:
+
+CHECK OFFICIAL GOVERNMENT PORTAL
+
+Never fabricate real-time status.
+
+========================================================
+15. APPLICATION TRACKING
+========================================================
+
+Support:
+
+DRAFT
+READY_TO_APPLY
+SUBMITTED
+UNDER_REVIEW
+QUERY_RAISED
+APPROVED
+REJECTED
+
+Persist:
+
+Application ID
+Approval
+Department
+Portal
+Submission Date
+Current Status
+Last Updated
+Status History
+
+Test the complete lifecycle.
+
+========================================================
+16. GOVERNMENT QUERY WORKFLOW
+========================================================
+
+Test:
+
+Application
+↓
+Query Raised
+↓
+Notification
+↓
+User Response
+↓
+Document Upload
+↓
+Query Resolution
+
+Everything must persist in database.
+
+========================================================
+17. COMPLIANCE ENGINE PROOF
+========================================================
+
+Compliance status must be dynamic.
+
+Support:
+
+COMPLETED
+DUE
+EXPIRING
+OVERDUE
+EXPIRED
+
+Test:
+
+Create compliance item
+↓
+Change due date
+↓
+Verify status
+↓
+Dashboard update
+↓
+Notification
+
+No hardcoded compliance values.
+
+========================================================
+18. AI COPILOT VALIDATION
+========================================================
+
+If AI credentials exist:
+
+Use the real AI provider through backend.
+
+AI must receive relevant context:
+
+Business
+Industry
+State
+Approvals
+Requirements
+Documents
+Readiness
+Applications
+Compliance
+
+Test two different businesses.
+
+Verify that responses are context-specific.
+
+If AI API is unavailable:
+
+use rule-based fallback.
+
+Clearly label:
+
+RULE-BASED ASSISTANCE
+
+Never pretend fallback is live AI.
+
+Never expose API keys in frontend.
+
+========================================================
+19. API FAILURE TESTING
+========================================================
+
+Simulate:
+
+Government API timeout
+Government API 500
+Government API 429
+AI API timeout
+Database failure
+Invalid API response
+Network failure
+
+Application must:
+
+NOT crash
+NOT show stack traces
+NOT show secrets
+
+Display useful user-friendly errors.
+
+========================================================
+20. PRODUCTION ERROR HANDLING
+========================================================
+
+API errors must return safe structured responses.
+
+Example:
+
+{
+  "error": {
+    "code": "SERVICE_UNAVAILABLE",
+    "message": "The requested service is temporarily unavailable."
+  }
+}
+
+Never expose:
+
+Stack traces
+Database credentials
+Internal paths
+JWT secrets
+API keys
+
+========================================================
+21. ENVIRONMENT CONFIGURATION
+========================================================
+
+Remove production hardcoding.
+
+Use environment variables for:
+
+DATABASE_URL
+JWT_SECRET_KEY
+CORS_ORIGINS
+FRONTEND_URL
+VITE_API_URL
+OPENAI_API_KEY
+NSWS_API_BASE_URL
+NSWS_API_KEY
+NSWS_CLIENT_ID
+NSWS_CLIENT_SECRET
+NSWS_MODE
+
+No secret may exist in:
+
+React code
+Git repository
+Public configuration
+Browser bundle
+
+========================================================
+22. FRONTEND BUILD PROOF
+========================================================
+
+Run:
+
+npm ci
+npm run lint
+npm run build
+
+All must pass.
+
+Do NOT disable lint or TypeScript to make the build pass.
+
+Fix actual errors.
+
+========================================================
+23. BACKEND BUILD PROOF
+========================================================
+
+Create a clean environment.
+
+Run:
+
+pip install -r requirements.txt
+
+Then:
+
+python -c "import app"
+
+Then:
+
+uvicorn app.main:app
+
+Backend must start without missing dependency errors.
+
+========================================================
+24. API CONTRACT VALIDATION
+========================================================
+
+For every frontend API request verify:
+
+Frontend endpoint
+=
+Backend endpoint
+
+Verify:
+
+HTTP method
+Request body
+Response schema
+Authentication
+Error handling
+
+Find and fix:
+
+404
+401
+403
+422
+500
+
+caused by frontend/backend mismatch.
+
+========================================================
+25. CORS VALIDATION
+========================================================
+
+Development:
+
+localhost allowed.
+
+Production:
+
+only actual frontend domain.
+
+Do not use:
+
+*
+
+for credentialed production requests.
+
+Test actual deployed frontend → backend communication.
+
+========================================================
+26. RATE LIMITING
+========================================================
+
+Protect:
+
+Login
+Registration
+AI Copilot
+Document upload
+Government API calls
+Expensive operations
+
+Test excessive requests.
+
+Expected:
+
+429 Too Many Requests
+
+========================================================
+27. HEALTH CHECKS
+========================================================
+
+Implement:
+
+/health
+/readiness
+
+/health:
+
+Application process alive.
+
+ /readiness:
+
+Database and critical dependencies available.
+
+Test both after deployment.
+
+========================================================
+28. MONITORING
+========================================================
+
+Configure real monitoring.
+
+Monitor:
+
+5xx
+Database errors
+AI errors
+Government API errors
+Slow requests
+Authentication failures
+
+If using Sentry:
+
+actually connect the DSN.
+
+Generate a controlled test error.
+
+Verify the error appears in monitoring.
+
+Do not mark monitoring PASS merely because SENTRY_DSN exists.
+
+========================================================
+29. BACKUP AND RESTORE PROOF
+========================================================
+
+Use PostgreSQL backup.
+
+Perform:
+
+Backup
+↓
+Create test data
+↓
+Delete/restore environment
+↓
+Restore backup
+↓
+Start application
+↓
+Verify test data
+
+Only mark:
+
+BACKUP/RESTORE = PASS
+
+after actual restoration succeeds.
+
+========================================================
+30. DOCKER VALIDATION
+========================================================
+
+Run:
+
+docker compose config
+docker compose build
+docker compose up
+
+Verify:
+
+Frontend
+Backend
+PostgreSQL
+
+start correctly.
+
+No missing files.
+
+No broken environment variables.
+
+No development server used as production server.
+
+========================================================
+31. PRODUCTION DEPLOYMENT
+========================================================
+
+Deploy to a real environment.
+
+Required:
+
+Frontend
+Backend
+PostgreSQL
+HTTPS
+Environment variables
+Monitoring
+
+Production must NOT depend on:
+
+localhost
+local files
+local database
+developer machine
+temporary credentials
+
+========================================================
+32. HTTPS VALIDATION
+========================================================
+
+Verify:
+
+HTTPS frontend
+↓
+HTTPS backend
+↓
+PostgreSQL
+
+No insecure production API calls.
+
+No mixed content.
+
+========================================================
+33. REAL END-TO-END TEST
+========================================================
+
+Test the ACTUAL DEPLOYED APPLICATION.
+
+Not only localhost.
+
+Complete flow:
+
+REGISTER
+↓
+LOGIN
+↓
+CREATE BUSINESS
+↓
+SELECT INDUSTRY
+↓
+SELECT STATE
+↓
+SELECT BUSINESS ACTIVITY
+↓
+GENERATE REGULATORY ANALYSIS
+↓
+SELECT APPROVAL
+↓
+VIEW REQUIREMENTS
+↓
+UPLOAD DOCUMENT
+↓
+CHECK READINESS
+↓
+FIX REQUIREMENTS IF NECESSARY
+↓
+GET APPROVAL
+↓
+USER CONFIRMATION
+↓
+OFFICIAL GOVERNMENT PORTAL
+↓
+APPLICATION SUBMISSION EXTERNAL
+↓
+APPLICATION ID
+↓
+TRACK APPLICATION
+↓
+QUERY
+↓
+RESPOND TO QUERY
+↓
+COMPLIANCE
+↓
+GOVERNMENT SCHEME
+↓
+AI COPILOT
+↓
+LOGOUT
+↓
+LOGIN AGAIN
+↓
+VERIFY DATA PERSISTENCE
+
+Every step must be recorded as:
+
+PASS / FAIL
+
+========================================================
+34. MULTI-USER E2E TEST
+========================================================
+
+Test:
+
+User A
+User B
+Admin
+
+Verify:
+
+Authentication
+Authorization
+Data isolation
+Document isolation
+Application isolation
+
+========================================================
+35. MOBILE VALIDATION
+========================================================
+
+Test:
+
+375px
+390px
+768px
+1024px
+1440px
+
+Fix:
+
+Overflow
+Tables
+Forms
+Modals
+Sidebar
+Navigation
+Cards
+Buttons
+Text clipping
+
+========================================================
+36. ACCESSIBILITY VALIDATION
+========================================================
+
+Check:
+
+Labels
+Keyboard navigation
+Focus
+Semantic buttons
+Dialogs
+Error messages
+Alt text
+Color contrast
+
+========================================================
+37. PERFORMANCE VALIDATION
+========================================================
+
+Measure:
+
+Dashboard
+Business Profile
+Approval Analysis
+Requirements
+Readiness
+Applications
+Compliance
+
+Fix:
+
+N+1 queries
+Unnecessary API calls
+Repeated AI calls
+Large unpaginated datasets
+
+Add pagination where required.
+
+========================================================
+38. FINAL SECURITY SCAN
+========================================================
+
+Search source code for:
+
+API keys
+Passwords
+JWT secrets
+Database credentials
+Private tokens
+Hardcoded production credentials
+
+Remove everything sensitive.
+
+Verify .gitignore.
+
+========================================================
+39. FINAL VALIDATION MATRIX
+========================================================
+
+Produce:
+
+| Area | Result | Evidence |
+|---|---|---|
+| Frontend Build | PASS/FAIL | Build output |
+| Backend Start | PASS/FAIL | Startup output |
+| Database | PASS/FAIL | Persistence test |
+| Migration | PASS/FAIL | Migration output |
+| Authentication | PASS/FAIL | Test result |
+| RBAC | PASS/FAIL | Security test |
+| IDOR | PASS/FAIL | API test |
+| Document Security | PASS/FAIL | Upload test |
+| Approval Engine | PASS/FAIL | E2E |
+| Requirements | PASS/FAIL | E2E |
+| Readiness | PASS/FAIL | Dynamic test |
+| Government Redirect | PASS/FAIL | URL test |
+| Government Requirements API | LIVE/FALLBACK | API evidence |
+| Government Status API | LIVE/MANUAL | API evidence |
+| Application Tracking | PASS/FAIL | E2E |
+| Government Query | PASS/FAIL | E2E |
+| Compliance | PASS/FAIL | E2E |
+| Schemes | PASS/FAIL | E2E |
+| AI | LIVE/FALLBACK | API evidence |
+| Monitoring | PASS/FAIL | Monitoring evidence |
+| Backup/Restore | PASS/FAIL | Restore evidence |
+| Docker | PASS/FAIL | Docker output |
+| HTTPS | PASS/FAIL | Deployment test |
+| CI/CD | PASS/FAIL | Pipeline |
+| Mobile | PASS/FAIL | Device tests |
+| Accessibility | PASS/FAIL | Audit |
+| Performance | PASS/FAIL | Measurements |
+| Full E2E | PASS/FAIL | Deployed test |
+
+========================================================
+40. EVIDENCE-BASED SCORING
+========================================================
+
+Calculate the final score based on actual evidence.
+
+Categories:
+
+Problem & Innovation
+UI/UX
+Functional Completeness
+Backend
+Database
+Security
+AI
+Government Integration
+Application Tracking
+Compliance
+Deployment
+Testing
+Monitoring
+Reliability
+Performance
+
+Score each category from 0–10.
+
+Do NOT artificially assign 9.5.
+
+If something is unavailable because of external government authorization:
+
+mark:
+
+PENDING OFFICIAL AUTHORIZATION
+
+rather than fabricating a PASS.
+
+========================================================
+41. FINAL 9.5 QUALITY GATE
+========================================================
+
+Target:
+
+9.5/10
+
+Minimum requirements:
+
+Frontend Build PASS
+Backend Start PASS
+Database PASS
+Migration PASS
+Authentication PASS
+RBAC PASS
+IDOR PASS
+Document Security PASS
+Approval Engine PASS
+Requirements PASS
+Readiness PASS
+Application Tracking PASS
+Compliance PASS
+Government Redirect PASS
+AI LIVE or correctly labelled FALLBACK
+Monitoring PASS
+Backup/Restore PASS
+Docker PASS
+HTTPS PASS
+Deployment PASS
+E2E PASS
+
+Government LIVE API:
+
+PASS only if officially authorized and actually tested.
+
+Otherwise:
+
+PENDING OFFICIAL AUTHORIZATION
+
+========================================================
+42. DO NOT STOP AFTER IDENTIFYING PROBLEMS
+========================================================
+
+For every problem found:
+
+1. Explain problem
+2. Find root cause
+3. Fix code
+4. Run test
+5. Verify result
+6. Continue to next issue
+
+Do not merely generate a report.
+
+Actually fix the problems.
+
+========================================================
+43. FINAL REPORT
+========================================================
+
+At the end provide:
+
+A. Problems found
+B. Problems fixed
+C. Files modified
+D. Database changes
+E. API changes
+F. Security changes
+G. Deployment changes
+H. Tests executed
+I. Tests passed
+J. Tests failed
+K. Government integrations
+L. External dependencies
+M. Remaining limitations
+N. Deployment URL
+O. Final score
+P. Production classification
+
+Production classification must be one of:
+
+NOT READY
+
+DEMO READY
+
+COMPETITION READY
+
+PRODUCTION CANDIDATE
+
+PRODUCTION READY
+
+If government API authorization is unavailable:
+
+PRODUCTION CANDIDATE —
+GOVERNMENT API AUTHORIZATION PENDING
+
+========================================================
+FINAL RULE
+========================================================
+
+The purpose of this task is NOT to make the project LOOK like 9.5/10.
+
+The purpose is to make the project ACTUALLY WORK like a 9.5/10 system.
+
+Prioritize:
+
+1. Real functionality
+2. Real database persistence
+3. Real API connections
+4. Real security
+5. Real deployment
+6. Real monitoring
+7. Real backup/restore
+8. Real end-to-end testing
+9. Government integration where officially authorized
+10. UI polish only after engineering validation
+
+NO MOCKS.
+NO FAKE APIs.
+NO FAKE GOVERNMENT STATUS.
+NO HARDCODED SUCCESS.
+NO DEAD CORE BUTTONS.
+NO FALSE CLAIMS.
+
+FINAL TARGET:
+
+NIECP-AI
+⭐ 9.5/10
+PRODUCTION-CANDIDATE QUALITY
